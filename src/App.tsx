@@ -110,7 +110,7 @@ function App() {
               {settings.showNextNDaysTask && (
                 <TaskSection
                   title={`Next ${settings.numberOfNextNDays} Days`}
-                  query={getNextNDaysTaskQuery(settings.numberOfNextNDays)}
+                  query={getNextNDaysTaskQuery(settings.numberOfNextNDays, customMarkers, treatJournalEntriesAsScheduled)}
                 />
               )}
               <TaskSection
@@ -120,8 +120,9 @@ function App() {
                     ? getScheduledTaskQuery(
                         treatJournalEntriesAsScheduled,
                         dayjs().add(settings.numberOfNextNDays, 'd'),
+                        customMarkers,
                       )
-                    : getScheduledTaskQuery(treatJournalEntriesAsScheduled)
+                    : getScheduledTaskQuery(treatJournalEntriesAsScheduled, undefined, customMarkers)
                 }
               />
               <TaskSection
